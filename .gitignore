@@ -1,0 +1,35 @@
+# Secrets & credentials
+.env
+.env.*
+*.netrc
+
+# Personal study guide (keep local, exclude from GitHub)
+docs/feynman_guide/
+
+# Data & artifacts
+data/
+outputs/
+*.h5
+*.he5
+*.nc
+*.tif
+*.tiff
+*.zip
+*.onnx
+*.pt
+*.pth
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+
+# C++
+cpp/build/
+cpp/third_party/
