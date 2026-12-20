@@ -268,6 +268,7 @@ def fetch_isro_liss4_verification_pair(
     print(f"  [LISS-4 5.8m] Downloading pre={pre_s['date']} ({pre_s['id']}) ...", flush=True)
     pre = _download_and_crop_liss4_chip(token, pre_s["id"], pre_s["date"], cue["utm_bbox"], dst_epsg, work_dir, chip_size)
     print(f"  [LISS-4 5.8m] Downloading post={post_s['date']} ({post_s['id']}) ...", flush=True)
+    token = get_bhoonidhi_token()
     post = _download_and_crop_liss4_chip(token, post_s["id"], post_s["date"], cue["utm_bbox"], dst_epsg, work_dir, chip_size)
 
     delta_ndvi = post["ndvi"] - pre["ndvi"]
