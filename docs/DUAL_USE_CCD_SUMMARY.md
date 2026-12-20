@@ -17,4 +17,4 @@ All values are verified directly from live 2025–2026 NASA–ISRO **NISAR L-ban
 ## 3. Reproducible Verification
 - `PYTHONPATH=src pytest -q` → **13 passed**
 - `ctest --test-dir cpp/build --output-on-failure` → **1/1 passed** (`shvaas_infer`, ONNX Runtime enabled)
-- `ONNX FP32` drift: **`0.0001% – 0.0004%`** (`PASS` across all 3 AOIs; `vel_max_abs_diff_m_yr = 0.0`).
+- `ONNX FP32` drift: **`0.0001% – 0.0004%`** (`PASS` across all 3 AOIs; `vel_max_abs_diff_m_yr = 0.0`). **Selected production artifact: `FP32` (`36.6 KB`, `59–79 ms`)** — `QDQ A16W8 INT8` (`1.65%–2.30%` drift on real scenes, `int8_parity_pass = false`) is intentionally held back by the `<= 1.0%` parity guardrail.
