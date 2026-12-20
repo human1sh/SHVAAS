@@ -18,7 +18,7 @@ All values are verified directly from live 2025–2026 NASA–ISRO **NISAR L-ban
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Joshimath (UK)** | **`36.9×`** (`194.7 ms` vs `7,179 ms`) | `60.5 ms` | **`0.00007%`** | `1.52%` | **`94.3%`** (`ISRO LISS-4`, `ΔNDVI p10 = -0.223`) |
 | **Delhi-NCR** | **`34.2×`** (`222.2 ms` vs `7,603 ms`) | `59.4 ms` | **`0.00038%`** | `4.61%` | **`91.6%`** (`ISRO LISS-4`, `ΔNDVI p10 = -0.016`) |
-| **Langtang/Rasuwa** | **`149.3×`** (`195.0 ms` vs `29,117 ms`) | `54.1 ms` | **`0.00009%`** | `1.82%` | **`87.1%`** (`ΔNDVI p10 = -0.384`) |
+| **Langtang/Rasuwa** | **`149.3×`** (`195.0 ms` vs `29,117 ms`) | `54.1 ms` | **`0.00009%`** | `1.82%` | **`87.1%`** (`ISRO LISS-4` `pre=2026-09-28 → post=2026-10-22`, `ΔNDVI NaN` cloud/nodata) |
 
 - **Selected edge artifact:** `ONNX FP32` (`36.6 KB`, `54–61 ms`, `<= 0.00038%` drift). `QDQ A16W8 INT8` is intentionally held back by the `<= 1.0%` parity guardrail.
 - **Verification:** `PYTHONPATH=src pytest -q` → **13 passed** · `ctest --test-dir cpp/build` → **1/1 passed** (`shvaas_infer`, ONNX Runtime enabled).
