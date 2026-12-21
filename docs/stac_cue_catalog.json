@@ -1,0 +1,112 @@
+{
+  "type": "FeatureCollection",
+  "stac_version": "1.0.0",
+  "description": "SHVAAS sovereign multi-sensor tip-and-cue catalog (NISAR L-band + CartoDEM + INSAT-3DR IWV + LISS-4 5.8 m)",
+  "features": [
+    {
+      "stac_version": "1.0.0",
+      "type": "Feature",
+      "id": "shvaas-cue-joshimath-rank1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.577924,
+          30.442696
+        ]
+      },
+      "properties": {
+        "datetime": "2026-04-22T00:00:00Z",
+        "aoi": "joshimath",
+        "aoi_area_km2": 911.23,
+        "cue_rank": 1,
+        "sar_sensor": "NISAR L-band GUNW (HTTP Range HDF5)",
+        "dem_sensor": "ISRO CartoSat-1 CartoDEM 30 m",
+        "weather_sensor": "ISRO INSAT-3DR 3RSND_L2B_SA1 IWV",
+        "optical_cue_sensor": "ISRO ResourceSat-2A LISS-4 (5.8 m)",
+        "pre_optical_scene_id": "RAF14MAR2026048083009800049SSANSTUC00GTDC",
+        "post_optical_scene_id": "RAF01MAY2026048764009800049SSANSTUC00GTDC",
+        "pre_optical_date": "2026-03-14",
+        "post_optical_date": "2026-05-01",
+        "mean_delta_ndvi": -0.0639,
+        "p10_delta_ndvi": -0.2233,
+        "verification_status": "optical_confirmed_surface_change",
+        "top1_tasking_savings_pct": 94.3,
+        "top5_tasking_savings_pct": 85.0,
+        "fdr_clusters_per_1000km2": 5189.7,
+        "ccd_clusters_per_1000km2": 7309.9,
+        "cpp_e2e_km2_per_sec": 3570.4,
+        "psd_failures": 0
+      }
+    },
+    {
+      "stac_version": "1.0.0",
+      "type": "Feature",
+      "id": "shvaas-cue-delhi_ncr-rank1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.293671,
+          28.666134
+        ]
+      },
+      "properties": {
+        "datetime": "2026-04-10T00:00:00Z",
+        "aoi": "delhi_ncr",
+        "aoi_area_km2": 944.0,
+        "cue_rank": 1,
+        "sar_sensor": "NISAR L-band GUNW (HTTP Range HDF5)",
+        "dem_sensor": "ISRO CartoSat-1 CartoDEM 30 m",
+        "weather_sensor": "ISRO INSAT-3DR 3RSND_L2B_SA1 IWV",
+        "optical_cue_sensor": "ISRO ResourceSat-2A LISS-4 (5.8 m)",
+        "pre_optical_scene_id": "RAF08FEB2026047599009600051SSANSTUC00GTDB",
+        "post_optical_scene_id": "RAF21APR2026048622009600051SSANSTUC00GTDC",
+        "pre_optical_date": "2026-02-08",
+        "post_optical_date": "2026-04-21",
+        "mean_delta_ndvi": 0.0334,
+        "p10_delta_ndvi": -0.0165,
+        "verification_status": "optical_verified_subtle_urban_change",
+        "top1_tasking_savings_pct": 91.6,
+        "top5_tasking_savings_pct": 77.7,
+        "fdr_clusters_per_1000km2": 157.8,
+        "ccd_clusters_per_1000km2": 5602.8,
+        "cpp_e2e_km2_per_sec": 3353.3,
+        "psd_failures": 0
+      }
+    },
+    {
+      "stac_version": "1.0.0",
+      "type": "Feature",
+      "id": "shvaas-cue-langtang-rank1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.541275,
+          28.213817
+        ]
+      },
+      "properties": {
+        "datetime": "2026-10-06T00:00:00Z",
+        "aoi": "langtang",
+        "aoi_area_km2": 934.67,
+        "cue_rank": 1,
+        "sar_sensor": "NISAR L-band GUNW (HTTP Range HDF5)",
+        "dem_sensor": "ISRO CartoSat-1 CartoDEM 30 m",
+        "weather_sensor": "ISRO INSAT-3DR 3RSND_L2B_SA1 IWV",
+        "optical_cue_sensor": "ISRO ResourceSat-2A LISS-4 (5.8 m)",
+        "pre_optical_scene_id": "RAF28SEP2026050896010400051SSANSTUC00GTDD",
+        "post_optical_scene_id": "RAF22OCT2026051243010400051SSANSTUC00GTDC",
+        "pre_optical_date": "2026-09-28",
+        "post_optical_date": "2026-10-22",
+        "mean_delta_ndvi": null,
+        "p10_delta_ndvi": null,
+        "verification_status": "cloud_or_mask_blackout_sar_only",
+        "top1_tasking_savings_pct": 87.1,
+        "top5_tasking_savings_pct": 65.7,
+        "fdr_clusters_per_1000km2": 0.0,
+        "ccd_clusters_per_1000km2": 16888.3,
+        "cpp_e2e_km2_per_sec": 3753.0,
+        "psd_failures": 0
+      }
+    }
+  ]
+}

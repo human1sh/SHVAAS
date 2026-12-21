@@ -2,6 +2,7 @@
 
 **Physics-Informed Dual-Band InSAR Ground Deformation, Tropospheric Denoising, Dual-Use Coherence Change Detection & Deterministic `C++17 / ONNX` Early Warning over India**
 
+[![CI](https://github.com/human1sh/SHVAAS/actions/workflows/ci.yml/badge.svg)](https://github.com/human1sh/SHVAAS/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 [![C++17 / ONNX Runtime](https://img.shields.io/badge/C%2B%2B17-ONNX%20Runtime-00599C.svg)](cpp/src/shvaas_engine.cpp)
 [![Tests](https://img.shields.io/badge/tests-13%20pytest%20%2B%201%20ctest%20passing-brightgreen.svg)](tests/)
@@ -71,6 +72,20 @@ flowchart LR
 | **Joshimath (UK)** | `8 × 293 × 311` (`91,123` px) | `16.9 / 20.4 / 14.5 mm` | **-29.0%** | `6,661 px (10.7%)` | **`30.4×`** (`210.6 ms` vs. `6,401 ms`) | `59.2 ms` |
 | **Delhi-NCR** | `8 × 295 × 320` (`94,400` px) | `31.0 / 29.7 / 30.3 mm` *(2 tear epochs QA-dropped)* | `-2.0%` *(flat alluvial)* | `5,289 px (6.2%)` | **`30.4×`** (`307.7 ms` vs. `9,359 ms`) | `70.9 ms` |
 | **Langtang/Rasuwa** | `8 × 293 × 319` (`93,467` px) | `15.3 / 17.0 / 12.6 mm` | **-26.1%** | **`15,785 px (23.0%)`** | **`24.7×`** (`313.0 ms` vs. `7,727 ms`) | `78.6 ms` |
+
+### GEOINT Operator Unit Economics & STAC Cue Contract (`scripts/build_geoint_economics.py`, [`docs/stac_cue_catalog.json`](docs/stac_cue_catalog.json))
+
+| AOI (`2,789.9 km²` total) | Area (km²) | C++17 Kalman / E2E (+ONNX) | Speedup vs Python | Throughput (`km²/s` E2E) | `ms / 1,000 km²` | Top-1 / Top-5 Optical Saved | `LISS-4` (`5.8 m`) Status |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **Joshimath (UK)** | `911.2` | `194.7 / 255.2 ms` | **`36.9×`** | **`3,570.4`** | `280.1 ms` | **`94.3% / 85.0%`** | Confirmed (`ΔNDVI p10 = -0.223`) |
+| **Delhi-NCR** | `944.0` | `222.2 / 281.5 ms` | **`34.2×`** | **`3,353.3`** | `298.2 ms` | **`91.6% / 77.7%`** | Subtle urban (`ΔNDVI p10 = -0.016`) |
+| **Langtang / Rasuwa** | `934.7` | `195.0 / 249.0 ms` | **`149.3×`** | **`3,753.0`** | `266.5 ms` | **`87.1% / 65.7%`** | Optical cloud/mask blackout (`SAR CCD` active!) |
+
+- **Data Egress Reduction:** `55.2 GB` naive raw ASF swaths → **`24.5 MB`** HTTP-range cropped footprint (**`2,307×` egress reduction**).
+- **Mean Single-Core Throughput:** **`3,558.9 km²/s`** (**`281.6 ms / 1,000 km²`**), `0` PSD failures, `0.0` max abs diff, exact FDR match, and FP32 ONNX drift `0.000072%–0.000385%` (dynamic INT8 rejected at `1.5%–4.6%` drift > `1.0%` gate).
+- **Bandwidth Saved:** **`91.0%`** Top-1 (`2,537.5 km²`) / **`76.1%`** Top-5 (`2,122.3 km²`) across all 3 AOIs; live `MOSDAC INSAT-3DR` (`3RSND_L2B_SA1`) IWV integrated across all 3 AOIs.
+
+![06 SHVAAS GEOINT Unit Economics](docs/figures/06_shvaas_geoint_economics.png)
 
 ### Key Verification Highlights
 - **Synthetic Calibration & FDR Audit**: `0` PSD failures, **`90.7%`** empirical 90% velocity coverage (target `85–95%`), **`0.0%`** null false-alarm rate, **`100%` recall / `100%` precision** on injected slope-acceleration clusters.
