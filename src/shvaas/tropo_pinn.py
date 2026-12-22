@@ -308,6 +308,49 @@ def train_tropo_pinn(
     return model, prior_params, stats, tropo_pred, metrics
 
 
+def train_tropo_pinn_2pass(
+    phase_stack: np.ndarray,
+    valid_mask_stack: np.ndarray,
+    dem_m: np.ndarray,
+    slope: np.ndarray,
+    times_years: np.ndarray,
+    train_stable_mask: np.ndarray,
+    iwv_stack: Optional[np.ndarray] = None,
+    m_iwv: Optional[np.ndarray] = None,
+    mad_k: float = 2.5,
+    **kwargs,
+):
+    """2-pass anomaly-masked TropoResidualPINN trainer.
+
+    Pass 1 fits on train_stable_mask and flags candidate deformation pixels
+    (|residual| > mad_k * 1.4826 * MAD on the final epoch). Pass 2 refits with
+    those suspected pixels excluded from train_stable_mask so real subsidence
+    is not absorbed by the tropospheric model.
+    """
+    _, _, _, pred1, _ = train_tropo_pinn(
+        phase_stack, valid_mask_stack, dem_m, slope, times_years, train_stable_mask,
+        iwv_stack=iwv_stack, m_iwv=m_iwv, **kwargs,
+    )
+    res_last = phase_stack[-1] - pred1[-1]
+    v_last = valid_mask_stack[-1] & np.isfinite(res_last)
+    vals = res_last[v_last]
+    if vals.size == 0:
+        return train_tropo_pinn(
+            phase_stack, valid_mask_stack, dem_m, slope, times_years, train_stable_mask,
+            iwv_stack=iwv_stack, m_iwv=m_iwv, **kwargs,
+        )
+    med = float(np.median(vals))
+    mad = max(float(np.median(np.abs(vals - med))) * 1.4826, 1e-4)
+    anom = (np.abs(res_last - med) > mad_k * mad) & v_last
+    masked_train = train_stable_mask & (~anom)
+    if np.count_nonzero(masked_train) < 32:
+        masked_train = train_stable_mask
+    return train_tropo_pinn(
+        phase_stack, valid_mask_stack, dem_m, slope, times_years, masked_train,
+        iwv_stack=iwv_stack, m_iwv=m_iwv, **kwargs,
+    )
+
+
 @torch.no_grad()
 def predict_tropo_stack(
     model: TropoResidualPINN,
