@@ -56,8 +56,12 @@ def eval_aoi(aoi: str, amps_mm: tuple[float, ...] = (10.0, 20.0, 40.0)) -> dict[
     train_mask = train_block & core
     test_mask = test_block & core
 
-    # Inject bowl on a held-out region (center of scene) in the final epoch
-    cy, cx = h // 2, w // 2
+    # Inject bowl centered on the valid core_mask centroid (works for all AOIs including Delhi-NCR)
+    vr, vc = np.where(valid[t_len - 1])
+    if len(vr) == 0:
+        cy, cx = h // 2, w // 2
+    else:
+        cy, cx = int(np.median(vr)), int(np.median(vc))
     bowl = _make_bowl(h, w, cy, cx, sigma_px=18.0)
     bowl_mask = bowl > 0.25
     # Fit baseline on untouched stack for fair reference
