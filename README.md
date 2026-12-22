@@ -67,6 +67,28 @@ flowchart LR
 
 ## Verified Live 3-AOI Results (2025–2026 NISAR L-band `GUNW`)
 
+### Real `MintPy 1.6.4` Tropo Benchmark (`outputs/real_mintpy_baseline.json`, lead comparison)
+Identical preprocessing to `main.py` (dominant CC, planar ramp detrend, QA gate `σ > 8 rad`, leak-free `4×4` macro-blocks, `seed=42`). **Regime-dependent result:** the PINN beats `MintPy` strongly on steep, noisy Langtang, and loses on Joshimath and flat alluvial Delhi-NCR.
+
+| AOI | Kept / Dropped Epochs | Raw OOD RMS | `MintPy` poly1 / poly2 | Linear Elev-Phase | **Tropo-PINN** | **PINN vs. `MintPy` poly1** |
+|---|---:|---:|---:|---:|---:|---:|
+| **Joshimath (UK)** | `6 / 2` | `18.09 mm` | `14.53 / 14.25 mm` | `14.96 mm` | `15.68 mm` | **`+7.9%` (worse)** |
+| **Delhi-NCR** | `6 / 2` | `31.04 mm` | `29.93 / 30.37 mm` | `29.73 mm` | `31.99 mm` | **`+6.9%` (worse)** |
+| **Langtang/Rasuwa** | `8 / 0` | `15.29 mm` | `21.62 / 20.81 mm` | `17.01 mm` | **`13.13 mm`** | **`−39.3%` (better)** |
+
+> *Signal-survival caveat (`outputs/signal_survival_2pass.json`):* 1-pass unmasked training attenuates an injected `40 mm` synthetic deformation signal (PINN peak survival `47.5%` Joshimath, `79.3%` Langtang). Two-pass masked training eliminates over-suppression (`120.7%` peak Joshimath, `76.2%` Langtang). Independent GNSS validation is planned next (plug-and-play validator ready at `scripts/validate_gnss_reference.py`).
+
+#### InSAR Processing Provenance (External Upstream vs. Implemented in `SHVAAS`)
+| Pipeline Stage | Provider |
+| :--- | :--- |
+| Orbit determination, co-registration, interferogram formation, coherence, `SNAPHU` unwrapping | **Upstream (`ASF NISAR GUNW` / `ISRO Bhoonidhi`)** |
+| HTTP Range AOI HDF5 streaming (`2,307×` egress ↓), dominant CC gate, tear QA (`σ > 8 rad`), ramp detrend | **`SHVAAS`** |
+| Tropospheric delay prior + Laplacian Residual PINN (`vs. MintPy 1.6.4`), 2-pass masked trainer | **`SHVAAS`** |
+| `O(N)` Joseph-form Kalman + RTS smoother, BH/FDR acceleration & CCD alerting, `C++17 / ONNX` | **`SHVAAS`** |
+| `SAR → ResourceSat-2A LISS-4 (5.8 m)` tip-and-cue manifest & ΔNDVI verification | **`SHVAAS`** |
+
+### Internal Pipeline, Dual-Use CCD & `C++17 / ONNX` Speedup (vs. internal linear baseline)
+
 | AOI | Grid (`T × H × W`) | Tropo OOD RMS (Raw / Linear DEM / **PINN**) | PINN vs. Linear DEM | Dual-Use CCD Anomalies | `C++17` Speedup (`0` PSD fail, `0.0` diff) | `C++17` ONNX |
 |---|---:|---|---:|---:|---:|---:|
 | **Joshimath (UK)** | `8 × 293 × 311` (`91,123` px) | `16.9 / 20.4 / 14.5 mm` | **-29.0%** | `6,661 px (10.7%)` | **`30.4×`** (`210.6 ms` vs. `6,401 ms`) | `59.2 ms` |
@@ -202,3 +224,10 @@ Outputs are written to `outputs/<aoi>/` (`velocity_mm_yr.tif`, `sigma_v_mm_yr.ti
 - **Pair-Wise Interferogram Integration**: NISAR `GUNW` granules are sequential 12-day interferometric pairs rather than single-master cumulative stacks; `integrate_pairwise_los()` accumulates valid pairs with jump-clipping (`±0.15 m`/pair), and catastrophic collapse decorrelation is explicitly captured via the **CCD** layer.
 - **ISRO Bhoonidhi S-band Rate Limits**: Bhoonidhi's `/download` endpoint throttles multi-range HTTP requests (`429 Too Many Requests`); `ingest.py` includes a single-GET stream-crop-delete path (`crop_nisar_gunw_stream_local`) for S-band dual-band comparisons when running with S-band enabled.
 - **Cloudy Monsoon `INSAT-3DR` Dropouts**: When IR/sounder IWV is unavailable (`m_iwv = 0`), $\beta_t \equiv 0$ and the PINN relies cleanly on `CartoDEM` elevation-stratified delay + spatial-topographic residuals.
+
+---
+
+## What a Hiring Team Can Reuse Tomorrow
+- **Native Engine & Models:** `cpp/src/shvaas_engine.cpp` (`shvaas_infer`, `34.2–36.9×` E2E, `0.0` diff, `0` PSD fail) and `outputs/*/onnx/tropo_pinn_fp32.onnx` (`36.6 KB`, ship FP32; INT8 failed parity guardrail).
+- **Verified Benchmarks & Policy:** `outputs/real_mintpy_baseline.json` (vs. `MintPy 1.6.4`), `outputs/signal_survival_2pass.json`, `outputs/geoint_economics.json`, and `outputs/regime_validation_card.json`.
+- **Plug-and-Play Validation:** `scripts/validate_gnss_reference.py` (drop in any GNSS CSV; supports `--synthetic-demo --seed 7 --inspect`).
