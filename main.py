@@ -167,7 +167,7 @@ def run_aoi_pipeline(
     if qa_dropped_dates:
         report["qa_dropped_epochs"] = qa_dropped_dates
 
-    # 1. MintPy linear DEM baseline + SHVAAS Tropospheric Residual PINN
+    # 1. Linear elevation-phase baseline + SHVAAS Tropospheric Residual PINN
     _, mintpy_pred = fit_mintpy_dem_baseline(phase_clean, valid_mask, dem_m, train_stable)
 
     model: TropoResidualPINN

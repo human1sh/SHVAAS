@@ -58,7 +58,7 @@ def save_tropo_diagnostics_panel(
     pinn_res_2d: np.ndarray,
     aoi_title: str,
 ) -> None:
-    """Save 3-panel tropospheric residual comparison (Raw vs MintPy DEM vs SHVAAS PINN)."""
+    """Save 3-panel tropospheric residual comparison (Raw vs Linear DEM vs SHVAAS PINN)."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig, axes = plt.subplots(1, 3, figsize=(14, 4.2), dpi=140)
     vlim = float(np.nanpercentile(np.abs(raw_phase_2d), 98)) if np.any(np.isfinite(raw_phase_2d)) else 3.0
@@ -66,7 +66,7 @@ def save_tropo_diagnostics_panel(
 
     panels = [
         (raw_phase_2d, "Uncorrected GUNW Phase (rad)"),
-        (mintpy_res_2d, "MintPy Linear DEM Residual (rad)"),
+        (mintpy_res_2d, "Linear DEM Residual (rad)"),
         (pinn_res_2d, "SHVAAS Tropo-PINN Residual (rad)"),
     ]
     for ax, (arr, title) in zip(axes, panels):

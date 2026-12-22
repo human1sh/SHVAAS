@@ -35,7 +35,7 @@ def evaluate_tropo_ood(
     """Evaluate tropospheric denoising on held-out stable bedrock macro-blocks (leak-free OOD).
 
     Assumes phase_stack has already been referenced to a common stable reference patch
-    (via reference_phase_to_stable_patch) so raw, MintPy, and PINN share the same datum.
+    (via reference_phase_to_stable_patch) so raw, linear-DEM, and PINN share the same datum.
     """
     eval_mask = valid_mask_stack & val_stable_mask[None, :, :]
     res_mintpy = phase_stack - mintpy_pred

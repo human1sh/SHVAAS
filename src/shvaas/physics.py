@@ -228,7 +228,7 @@ def reference_phase_to_stable_patch(
 ) -> Tuple[np.ndarray, np.ndarray]:
     """Reference each interferogram epoch to a stable reference mask (optionally removing planar orbital ramp).
 
-    Fitted strictly on ref_mask (training stable blocks) so raw, MintPy-DEM, and Tropo-PINN
+    Fitted strictly on ref_mask (training stable blocks) so raw, linear-DEM, and Tropo-PINN
     share the exact same reference datum with zero validation leakage.
     """
     t_len, h, w = phase_stack.shape
