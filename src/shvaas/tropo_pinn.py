@@ -1,4 +1,4 @@
-"""Tropospheric Residual PINN with m_iwv cloud-dropout & Laplacian smoothness, plus MintPy linear DEM baseline."""
+"""Tropospheric Residual PINN with m_iwv cloud-dropout & Laplacian smoothness, plus linear elevation-phase baseline."""
 
 from __future__ import annotations
 
@@ -135,7 +135,7 @@ def fit_mintpy_dem_baseline(
     dem_m: np.ndarray,
     train_stable_mask: np.ndarray,
 ) -> Tuple[StratifiedPriorParams, np.ndarray]:
-    """MintPy-style per-epoch linear DEM-only tropospheric correction fitted on train stable blocks."""
+    """Linear elevation-phase baseline: per-epoch DEM-only tropospheric fit on train stable blocks (not MintPy software)."""
     return fit_stratified_tropo_prior(
         phase_stack=phase_stack,
         valid_mask_stack=valid_mask_stack,

@@ -67,10 +67,10 @@ flowchart LR
 
 ## Verified Live 3-AOI Results (2025–2026 NISAR L-band `GUNW`)
 
-| AOI | Grid (`T × H × W`) | Tropo OOD RMS (Raw / MintPy / **PINN**) | PINN vs. MintPy | Dual-Use CCD Anomalies | `C++17` Speedup (`0` PSD fail, `0.0` diff) | `C++17` ONNX |
+| AOI | Grid (`T × H × W`) | Tropo OOD RMS (Raw / Linear DEM / **PINN**) | PINN vs. Linear DEM | Dual-Use CCD Anomalies | `C++17` Speedup (`0` PSD fail, `0.0` diff) | `C++17` ONNX |
 |---|---:|---|---:|---:|---:|---:|
 | **Joshimath (UK)** | `8 × 293 × 311` (`91,123` px) | `16.9 / 20.4 / 14.5 mm` | **-29.0%** | `6,661 px (10.7%)` | **`30.4×`** (`210.6 ms` vs. `6,401 ms`) | `59.2 ms` |
-| **Delhi-NCR** | `8 × 295 × 320` (`94,400` px) | `31.0 / 29.7 / 30.3 mm` *(2 tear epochs QA-dropped)* | `-2.0%` *(flat alluvial)* | `5,289 px (6.2%)` | **`30.4×`** (`307.7 ms` vs. `9,359 ms`) | `70.9 ms` |
+| **Delhi-NCR** | `8 × 295 × 320` (`94,400` px) | `31.0 / 29.7 / 30.3 mm` *(2 tear epochs QA-dropped)* | `+2.0%` *(worse; flat alluvial)* | `5,289 px (6.2%)` | **`30.4×`** (`307.7 ms` vs. `9,359 ms`) | `70.9 ms` |
 | **Langtang/Rasuwa** | `8 × 293 × 319` (`93,467` px) | `15.3 / 17.0 / 12.6 mm` | **-26.1%** | **`15,785 px (23.0%)`** | **`24.7×`** (`313.0 ms` vs. `7,727 ms`) | `78.6 ms` |
 
 ### GEOINT Operator Unit Economics & STAC Cue Contract (`scripts/build_geoint_economics.py`, [`docs/stac_cue_catalog.json`](docs/stac_cue_catalog.json))
@@ -90,7 +90,7 @@ flowchart LR
 ### Key Verification Highlights
 - **Synthetic Calibration & FDR Audit**: `0` PSD failures, **`90.7%`** empirical 90% velocity coverage (target `85–95%`), **`0.0%`** null false-alarm rate, **`100%` recall / `100%` precision** on injected slope-acceleration clusters.
 - **Physical Interpretability Across Terrain**:
-  - In steep Himalayan relief (**Joshimath**, **Langtang**), linear DEM extrapolation (`MintPy`) overshoots on held-out macro-blocks while the Laplacian-regularized **Tropo-PINN** cuts OOD RMS by **`26.1% – 29.0%`**.
+  - In steep Himalayan relief (**Joshimath**, **Langtang**), linear elevation-phase extrapolation (own implementation, not the MintPy package) overshoots on held-out macro-blocks while the Laplacian-regularized **Tropo-PINN** cuts OOD RMS by **`26.1% – 29.0%`**.
   - On flat alluvial **Delhi-NCR**, topographic delay is negligible (`0.096 rad`), confirming the PINN does not overfit spurious relief.
   - **Dual-Use CCD** cleanly ranks surface disturbance: **Delhi-NCR `6.2%`** (urban construction/disturbance) `<` **Joshimath `10.7%`** (active slopes) `<` **Langtang `23.0%`** (`Aug 26, 2026` collapse scar, captured even where phase unwrapping decorrelates).
 - **ONNX FP32 / QDQ INT8**: FP32 relative drift **`0.0001% – 0.0004%`** (`PASS` on all AOIs); Percentile QDQ A16W8 INT8 drift `< 1.0%` on synthetic parity and **`0.06 – 0.34 mm` LOS** (`0.003 – 0.018 rad`) on real 91K–94K pixel scenes.
@@ -99,7 +99,7 @@ flowchart LR
 
 ## Diagnostic Visuals (Live 2025–2026 NISAR Data)
 
-| 01. Joshimath Tropospheric Denoising (Raw vs. MintPy vs. SHVAAS PINN) | 02. Joshimath LOS Velocity, $\sigma_v$ & BH/FDR Alerts |
+| 01. Joshimath Tropospheric Denoising (Raw vs. Linear elevation-phase vs. SHVAAS PINN) | 02. Joshimath LOS Velocity, $\sigma_v$ & BH/FDR Alerts |
 |---|---|
 | ![01 Joshimath Tropospheric Denoising](docs/figures/01_joshimath_tropo_denoising.png) | ![02 Joshimath Velocity and FDR Alerts](docs/figures/02_joshimath_velocity_fdr.png) |
 
@@ -129,7 +129,7 @@ flowchart LR
 ├── src/shvaas/
 │   ├── ingest.py                 # Remote HTTP-range HDF5 cropping, CartoDEM/Copernicus, MOSDAC IWV
 │   ├── physics.py                # Phase-to-LOS, dominant CC, ramp detrend, macro-blocks, stratified prior
-│   ├── tropo_pinn.py             # PyTorch TropoResidualPINN (m_iwv dropout + Laplacian) & MintPy baseline
+│   ├── tropo_pinn.py             # PyTorch TropoResidualPINN (m_iwv dropout + Laplacian) & linear elevation-phase baseline
 │   ├── kalman.py                 # Vectorized O(N) Joseph-Kalman + RTS + BH/FDR + Dual-Use CCD
 │   ├── audit.py                  # Spatial OOD audit, L-vs-S coherence benchmark, GeoTIFF/GeoJSON export
 │   ├── export_onnx.py            # ONNX FP32 & Percentile QDQ A16W8 INT8 export + parity check
