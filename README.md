@@ -3,7 +3,7 @@
 **Physics-Informed Dual-Band InSAR Ground Deformation, Tropospheric Denoising, Dual-Use Coherence Change Detection & Deterministic `C++17 / ONNX` Early Warning over India**
 
 [![CI](https://github.com/human1sh/SHVAAS/actions/workflows/ci.yml/badge.svg)](https://github.com/human1sh/SHVAAS/actions/workflows/ci.yml)
-[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/) [![Case Study](https://img.shields.io/badge/Case%20Study-human1sh.github.io-d4953a.svg)](https://human1sh.github.io/projects/shvaas/)
 [![C++17 / ONNX Runtime](https://img.shields.io/badge/C%2B%2B17-ONNX%20Runtime-00599C.svg)](cpp/src/shvaas_engine.cpp)
 [![Tests](https://img.shields.io/badge/tests-13%20pytest%20%2B%201%20ctest%20passing-brightgreen.svg)](tests/)
 
