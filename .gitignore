@@ -33,3 +33,11 @@ build/
 # C++
 cpp/build/
 cpp/third_party/
+
+# Local planning & workflow notes
+
+HANDOFF.md
+
+SPEC.md
+
+Story.md
