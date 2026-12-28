@@ -76,7 +76,9 @@ Identical preprocessing to `main.py` (dominant CC, planar ramp detrend, QA gate 
 | **Delhi-NCR** | `6 / 2` | `31.04 mm` | `29.93 / 30.37 mm` | `29.73 mm` | `31.99 mm` | **`+6.9%` (worse)** |
 | **Langtang/Rasuwa** | `8 / 0` | `15.29 mm` | `21.62 / 20.81 mm` | `17.01 mm` | **`13.13 mm`** | **`−39.3%` (better)** |
 
-> *Signal-survival caveat (`outputs/signal_survival_2pass.json`):* 1-pass unmasked training attenuates an injected `40 mm` synthetic deformation signal (PINN peak survival `47.5%` Joshimath, `79.3%` Langtang). Two-pass masked training eliminates over-suppression (`120.7%` peak Joshimath, `76.2%` Langtang). Independent GNSS validation is planned next (plug-and-play validator ready at `scripts/validate_gnss_reference.py`).
+> *Signal-survival caveat (`outputs/signal_survival_2pass.json`):* 1-pass unmasked training attenuates an injected `40 mm` synthetic deformation signal (PINN peak survival `47.5%` Joshimath, `79.3%` Langtang). Two-pass masked training eliminates over-suppression (`120.7%` peak Joshimath, `76.2%` Langtang).
+>
+> *Public GNSS availability audit (`scripts/audit_unr_gnss_availability.py` → `outputs/unr_gnss_audit.json`, UNR/NGL `IGS20/IN`):* Verified `0` public NGL stations inside the `joshimath` and `langtang` AOI bboxes, and `4` inside `delhi_ncr` (`DELH`: `n=14` sparse epochs `2023-2025`, Up `+5.38 mm/yr` vs. `SHVAAS` `2025-2026` LOS `-45.94 ± 10.04 mm/yr`; `LIAA`: `n=491` daily epochs `2018-2021`, Up `+2.65 mm/yr` vs. LOS `-16.40 ± 9.85 mm/yr`; `DLHI`/`GCP5`: `4-7` epochs). Full contemporaneous GNSS validation remains pending due to non-overlapping / sparse epochs and `LOS != Up`. Plug-and-play validator ready at `scripts/validate_gnss_reference.py`.
 
 #### InSAR Processing Provenance (External Upstream vs. Implemented in `SHVAAS`)
 | Pipeline Stage | Provider |
