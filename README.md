@@ -1,6 +1,6 @@
 # SHVAAS (श्वास — *"Earth's Breath"*)
 
-**Physics-Informed Dual-Band InSAR Ground Deformation, Tropospheric Denoising, Dual-Use Coherence Change Detection & Deterministic `C++17 / ONNX` Early Warning over India**
+**Zero-Swath HTTP Range Live NISAR L-Band InSAR Streaming (`<25 MB`, `2,307×` Egress Cut), Diagnostic Tropospheric Correction vs. `MintPy 1.6.4`, `LISS-4` Tip-and-Cue & Deterministic `C++17 / ONNX` Joseph-Kalman Alerting over India**
 
 [![CI](https://github.com/human1sh/SHVAAS/actions/workflows/ci.yml/badge.svg)](https://github.com/human1sh/SHVAAS/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/) [![Case Study](https://img.shields.io/badge/Case%20Study-human1sh.github.io-d4953a.svg)](https://human1sh.github.io/projects/shvaas/)
@@ -67,8 +67,13 @@ flowchart LR
 
 ## Verified Live 3-AOI Results (2025–2026 NISAR L-band `GUNW`)
 
-### Real `MintPy 1.6.4` Tropo Benchmark (`outputs/real_mintpy_baseline.json`, lead comparison)
-Identical preprocessing to `main.py` (dominant CC, planar ramp detrend, QA gate `σ > 8 rad`, leak-free `4×4` macro-blocks, `seed=42`). **Regime-dependent result:** the PINN beats `MintPy` strongly on steep, noisy Langtang, and loses on Joshimath and flat alluvial Delhi-NCR.
+### Executive Engineering & Throughput Highlights (`2,789.9 km²` across 3 Live AOIs)
+- **Zero-Swath Cloud Ingestion:** `55.2 GB` raw ASF NISAR swaths → **`24.5 MB`** local HTTP-Range cropped footprint (**`2,307×` egress reduction**, runs on CPU-only `6.9 GiB` RAM).
+- **Deterministic `C++17` Joseph-Kalman + ONNX Engine:** **`34.2×–149.3×` speedup** over Python (`3,558.9 km²/s` mean E2E throughput, `0` PSD failures across `278,990` pixels, `0.0` max abs diff).
+- **All-Weather SAR → Optical Cueing:** **`91.0%`** Top-1 / **`76.1%`** Top-5 `ResourceSat-2A LISS-4` (`5.8 m`) tasking area saved (`94.3%` Joshimath, `ΔNDVI p10 = -0.223`).
+
+### Diagnostic `MintPy 1.6.4` Tropospheric Regime Audit (`outputs/real_mintpy_baseline.json`)
+Identical preprocessing to `main.py` (dominant CC, planar ramp detrend, QA gate `σ > 8 rad`, leak-free `4×4` macro-blocks, `seed=42`). **Diagnostic terrain-regime finding:** the residual Tropo-PINN beats `MintPy 1.6.4` strongly on steep, noisy Langtang (`−39.3%`), whereas classical `MintPy` polynomial elevation models win on Joshimath (`+7.9%`) and flat alluvial Delhi-NCR (`+6.9%`) where complex relief is weaker — establishing clear operational gating criteria for when neural tropospheric correction is warranted.
 
 | AOI | Kept / Dropped Epochs | Raw OOD RMS | `MintPy` poly1 / poly2 | Linear Elev-Phase | **Tropo-PINN** | **PINN vs. `MintPy` poly1** |
 |---|---:|---:|---:|---:|---:|---:|
